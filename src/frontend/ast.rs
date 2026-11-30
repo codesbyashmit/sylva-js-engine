@@ -10,7 +10,7 @@ pub struct Stmt {
 }
 #[derive(Debug, Clone, PartialEq)]
 pub enum StmtKind {
-    VarDecl { is_const: bool, name:String, int:Option<Expr>},
+    VarDecl { is_const: bool, name: String, init: Option<Expr>, },
 
 ExprStmt(Expr), 
 Block(Vec<Stmt>),
@@ -27,11 +27,7 @@ FunctionDecl {
     name: String, 
     params: Vec<String>,
     body: Vec<Stmt>,
-},
-FunctionDecl {
-    name: String, 
-    params: Vec<String>,
-    body: Vec<Stmt>,
+
 },
 Return(Option<Expr>),
 }
@@ -63,6 +59,11 @@ pub enum ExprKind {
 pub enum UnaryOp {
     Negate,
     Not,   
+}
+#[derive(Debug, Clone, PartialEq)]
+pub struct Expr{
+    pub kind: ExprKind,
+    pub span: Span,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BinaryOp {
