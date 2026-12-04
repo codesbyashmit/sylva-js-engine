@@ -36,6 +36,7 @@ pub enum ExprKind {
     Number(f64),
     String(String),
     Bool(bool),
+    Null,
     Identifier(String),
     Unary {
         op: UnaryOp,
@@ -83,5 +84,4 @@ pub enum BinaryOp {
     And,
     Or,
 }
-
 
