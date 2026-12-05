@@ -374,7 +374,7 @@ impl<'a> Parser<'a> {
                 } else {
                     UnaryOp::Not
                 };
-                let operand = self.parse_expr_bp(13)?; // Unary binds tighter than * and /
+                let operand = self.parse_expr_bp(13)?;
                 let span = tok.span.merge(operand.span);
                 Ok(Expr {
                     kind: ExprKind::Unary {
